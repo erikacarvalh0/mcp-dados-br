@@ -86,4 +86,4 @@ server.registerTool(
 
 ## License
 
-ISC
+[MIT](LICENSE)
