@@ -1,19 +1,28 @@
 {
   "name": "mcp-dados-br",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "dist/index.js",
   "type": "module",
   "scripts": {
     "test": "vitest run",
     "test:gravar": "NOCK_BACK_MODE=record vitest run",
     "test:regravar": "NOCK_BACK_MODE=update vitest run",
     "test:ao-vivo": "NOCK_BACK_MODE=wild vitest run",
-    "eval": "tsx eval/rodar.ts"
+    "eval": "tsx eval/rodar.ts",
+    "build": "tsc",
+    "prepublishOnly": "npm run build && npm test"
   },
-  "keywords": [],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ibge",
+    "banco-central",
+    "dados-abertos",
+    "brasil"
+  ],
   "author": "",
   "license": "MIT",
-  "description": "",
+  "description": "Servidor MCP com dados públicos do Brasil: IBGE (municípios, SIDRA) e Banco Central (séries do SGS).",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.6.7"
@@ -24,5 +33,19 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
-  }
+  },
+  "bin": {
+    "mcp-dados-br": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/erikacarvalh0/mcp-dados-br.git"
+  },
+  "homepage": "https://github.com/erikacarvalh0/mcp-dados-br#readme"
 }
