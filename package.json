@@ -4,7 +4,10 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest run",
+    "test:gravar": "NOCK_BACK_MODE=record vitest run",
+    "test:regravar": "NOCK_BACK_MODE=update vitest run",
+    "test:ao-vivo": "NOCK_BACK_MODE=wild vitest run"
   },
   "keywords": [],
   "author": "",
@@ -16,7 +19,9 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "nock": "^15.0.3",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

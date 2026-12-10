@@ -1,0 +1,24 @@
+name: APIs ao vivo
+
+on:
+  schedule:
+    - cron: "0 11 * * 1" # monday, 8am Brasília Time (UTC-3)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ao-vivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NOCK_BACK_MODE: wild
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
