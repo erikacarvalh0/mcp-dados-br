@@ -1,0 +1,40 @@
+[
+    {
+        "scope": "https://servicodados.ibge.gov.br:443",
+        "method": "GET",
+        "path": "/api/v3/agregados/6579/periodos/-1/variaveis/9324?localidades=N6[1400100]",
+        "body": "",
+        "status": 200,
+        "response": [
+            {
+                "id": "9324",
+                "variavel": "População residente estimada",
+                "unidade": "Pessoas",
+                "resultados": [
+                    {
+                        "classificacoes": [],
+                        "series": [
+                            {
+                                "localidade": {
+                                    "id": "1400100",
+                                    "nivel": {
+                                        "id": "N6",
+                                        "nome": "Município"
+                                    },
+                                    "nome": "Boa Vista - RR"
+                                },
+                                "serie": {
+                                    "2025": "470169"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "rawHeaders": {
+            "content-type": "application/json;charset=UTF-8"
+        },
+        "responseIsBinary": false
+    }
+]

@@ -60,16 +60,36 @@ Add this to your client's MCP configuration (for Claude Desktop, `claude_desktop
 npx @modelcontextprotocol/inspector npx tsx src/index.ts
 ```
 
+## Tests
+
+The tests call each tool through an in-memory MCP client and replay recorded responses from the IBGE and Banco Central APIs, so they run offline and in CI without touching the live APIs. Recordings live in `test/__gravacoes__/` (one JSON file per scenario, managed by [nock](https://github.com/nock/nock) `back`). Running the tests needs Node.js 22.20 or later.
+
+```bash
+npm test               # replay only; any unrecorded request fails (lockdown)
+npm run test:gravar    # record what is missing, keep existing recordings
+npm run test:regravar  # delete and re-record the recordings used by the tests you run
+```
+
+To re-record a single scenario, filter by test name: `npm run test:regravar -- -t "Selic"`. Review the JSON diff before committing; `test/gravacoes.test.ts` fails if a recording looks like it holds a secret.
+
+CI (`.github/workflows/testes.yml`) runs `npm test` on every push and pull request. A weekly workflow (`apis-ao-vivo.yml`) runs the same tests against the live APIs to catch changes in their responses.
+
 ## Project structure
 
 ```
 src/
-  index.ts   # server definition and tools
+  index.ts   # stdio entry point
+  server.ts  # server definition and tools (createServer)
+test/
+  ferramentas.test.ts  # one test per tool scenario, replayed from recordings
+  gravacoes.test.ts    # secret scan over the recordings
+  helpers/             # in-memory MCP client and recording setup
+  __gravacoes__/       # recorded API responses
 ```
 
 ## Adding a tool
 
-Tools are registered with `server.registerTool` in `src/index.ts`. Each one takes a name, a description, a [Zod](https://zod.dev) input schema and an async handler that returns text content:
+Tools are registered with `server.registerTool` in `src/server.ts`. Each one takes a name, a description, a [Zod](https://zod.dev) input schema and an async handler that returns text content:
 
 ```ts
 server.registerTool(

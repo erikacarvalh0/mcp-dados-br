@@ -1,0 +1,19 @@
+[
+    {
+        "scope": "https://api.bcb.gov.br:443",
+        "method": "GET",
+        "path": "/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json",
+        "body": "",
+        "status": 200,
+        "response": [
+            {
+                "data": "10/12/2026",
+                "valor": "15.00"
+            }
+        ],
+        "rawHeaders": {
+            "content-type": "application/json;charset=UTF-8"
+        },
+        "responseIsBinary": false
+    }
+]
