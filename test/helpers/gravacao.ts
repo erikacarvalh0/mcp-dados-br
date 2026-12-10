@@ -6,7 +6,8 @@ type Modo = "lockdown" | "record" | "update" | "wild" | "dryrun";
 
 // lockdown (padrão): só usa as gravações e bloqueia qualquer chamada de rede.
 // record: usa o que já está gravado e grava o que faltar.
-// update: apaga e regrava tudo do zero.
+// update: apaga e regrava as gravações dos testes que rodarem.
+// wild: chama as APIs de verdade e não grava nada.
 const modo = (process.env.NOCK_BACK_MODE ?? "lockdown") as Modo;
 
 nock.back.fixtures = path.join(import.meta.dirname, "..", "__gravacoes__");
