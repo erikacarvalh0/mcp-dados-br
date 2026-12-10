@@ -7,7 +7,8 @@
     "test": "vitest run",
     "test:gravar": "NOCK_BACK_MODE=record vitest run",
     "test:regravar": "NOCK_BACK_MODE=update vitest run",
-    "test:ao-vivo": "NOCK_BACK_MODE=wild vitest run"
+    "test:ao-vivo": "NOCK_BACK_MODE=wild vitest run",
+    "eval": "tsx eval/rodar.ts"
   },
   "keywords": [],
   "author": "",

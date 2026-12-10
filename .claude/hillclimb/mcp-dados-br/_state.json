@@ -1,0 +1,14 @@
+{
+  "metrics": [
+    {
+      "id": "acerto",
+      "label": "Acerto",
+      "kind": "binary"
+    }
+  ],
+  "perf_fields": [
+    "latency_s",
+    "tool_calls",
+    "num_turns"
+  ]
+}

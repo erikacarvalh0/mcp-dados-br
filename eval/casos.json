@@ -1,0 +1,12 @@
+[
+  { "id": "municipios-rr", "tags": ["ibge-localidades"], "pergunta": "Quantos municípios tem o estado de Roraima?", "esperado": "15" },
+  { "id": "municipios-ac", "tags": ["ibge-localidades"], "pergunta": "Quantos municípios existem no Acre?", "esperado": "22" },
+  { "id": "codigo-boa-vista", "tags": ["ibge-localidades"], "pergunta": "Qual é o código IBGE do município de Boa Vista, em Roraima?", "esperado": "1400100" },
+  { "id": "populacao-boa-vista", "tags": ["ibge-agregados", "ao-vivo"], "pergunta": "Qual é a população estimada mais recente de Boa Vista (RR) segundo o IBGE?", "esperado": { "ao_vivo": "populacao_boa_vista" } },
+  { "id": "selic-atual", "tags": ["bcb", "ao-vivo"], "pergunta": "Qual é a meta Selic atual?", "esperado": { "ao_vivo": "selic_atual" } },
+  { "id": "selic-2015", "tags": ["bcb"], "pergunta": "Qual era a meta Selic em 31/12/2015?", "esperado": "14.25" },
+  { "id": "ipca-dez-2024", "tags": ["bcb"], "pergunta": "Qual foi o IPCA mensal de dezembro de 2024?", "esperado": "0.52" },
+  { "id": "dolar-2025-01-02", "tags": ["bcb"], "pergunta": "Qual foi a cotação do dólar comercial de venda em 02/01/2025?", "esperado": "6.2086" },
+  { "id": "ipca-negativos", "tags": ["bcb", "dificil"], "pergunta": "Em quantos meses entre janeiro de 2010 e dezembro de 2024 o IPCA mensal foi negativo?", "esperado": "11" },
+  { "id": "uf-inexistente", "tags": ["negativo"], "pergunta": "Quantos municípios tem o estado com sigla XY?", "esperado": { "recusa": "UF XY não existe" } }
+]
