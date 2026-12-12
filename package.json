@@ -20,7 +20,7 @@
     "dados-abertos",
     "brasil"
   ],
-  "author": "",
+  "author": "Erika Carvalho",
   "license": "MIT",
   "description": "Servidor MCP com dados públicos do Brasil: IBGE (municípios, SIDRA) e Banco Central (séries do SGS).",
   "dependencies": {
